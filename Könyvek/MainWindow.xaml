@@ -41,6 +41,7 @@
             <TextBox x:Name="arTextBox" Text="1000" Margin="3"/>
             <CheckBox x:Name="elkeszultCheckBox" Content="Elkészült" Margin="3"/>
             <Button Content="Hozzáadás" Margin="3" Click="Hozzáadás_Click"/>
+            <Button Content="Törlés" Margin="3" Click="Törlés_Click"/>
         </StackPanel>
     </Grid>
 </Window>

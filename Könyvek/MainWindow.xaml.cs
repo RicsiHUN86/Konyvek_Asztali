@@ -32,6 +32,16 @@ namespace Könyvek
             konyvek = JsonSerializer.Deserialize<List<Konyv>>(konyvekstring);
             dataGrid.ItemsSource = konyvek;
         }
+        private void kiiras()
+        {
+            dataGrid.Items.Refresh();
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            File.WriteAllText("konyvek.json", JsonSerializer.Serialize(konyvek, options));
+        }
         private void Hozzáadás_Click(object sender, RoutedEventArgs e)
         {
             Konyv uj = new Konyv(cimTextBox.Text, szerzokTextBox.Text.Split(", ").ToList(),
@@ -39,15 +49,15 @@ namespace Könyvek
                 int.Parse(oldalszamTextBox.Text), kategoriakTextBox.Text.Split(", ").ToList(),
                 int.Parse(arTextBox.Text), elkeszultCheckBox.IsChecked == true);
             konyvek.Add(uj);
-            dataGrid.Items.Refresh();
-
-            var options = new JsonSerializerOptions
+            kiiras();
+        }
+        private void Törlés_Click(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Konyv k)
             {
-                WriteIndented = true,
-                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-            };
-            string fajlba = JsonSerializer.Serialize(konyvek, options);
-            File.WriteAllText("konyvek.json", fajlba);
+                konyvek.Remove(k);
+                kiiras();
+            }
         }
     }
 }
