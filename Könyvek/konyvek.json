@@ -1,19 +1,18 @@
+[
 {
-  "konyvtar": [
-    {
-      "cim": "A gyűrűk ura",
-      "szerzok": ["J.R.R. Tolkien"],
-      "kiado": {
-        "nev": "Európa",
-        "kiadas_ev": 1954,
-        "orszag": "Magyarország"
-      },
-      "oldalszam": 1178,
-      "kategoriak": ["Fantasy", "Kaland"],
-      "ar": 12990,
-      "elkeszult": true
-    },
-    {
+  "ar": 12990,
+  "cim": "A gyűrűk ura",
+  "elkeszult": true,
+  "kategoriak": [ "Fantasy", "Kaland" ],
+  "kiado": {
+    "nev": "Európa",
+    "kiadas_ev": 1954,
+    "orszag": "Magyarország"
+  },
+  "oldalszam": 1178,
+  "szerzok": [ "J.R.R. Tolkien" ]
+}
+{
       "cim": "Az ember tragédiája",
       "szerzok": ["Madách Imre"],
       "kiado": {
@@ -25,8 +24,8 @@
       "kategoriak": ["Dráma", "Klasszikus"],
       "ar": 2990,
       "elkeszult": true
-    },
-    {
+},
+{
       "cim": "Harry Potter és a bölcsek köve",
       "szerzok": ["J.K. Rowling"],
       "kiado": {
@@ -38,8 +37,8 @@
       "kategoriak": ["Fantasy", "Ifjúsági"],
       "ar": 6990,
       "elkeszult": true
-    },
-    {
+},
+{
       "cim": "Száz év magány",
       "szerzok": ["Gabriel García Márquez"],
       "kiado": {
@@ -51,8 +50,8 @@
       "kategoriak": ["Szépirodalom", "Magical Realism"],
       "ar": 5490,
       "elkeszult": true
-    },
-    {
+},
+{
       "cim": "Tüskevár",
       "szerzok": ["Fekete István"],
       "kiado": {
@@ -64,8 +63,8 @@
       "kategoriak": ["Ifjúsági", "Természet"],
       "ar": 3990,
       "elkeszult": true
-    },
-    {
+},
+{
       "cim": "A kisherceg",
       "szerzok": ["Antoine de Saint-Exupéry"],
       "kiado": {
@@ -76,9 +75,9 @@
       "oldalszam": 96,
       "kategoriak": ["Ifjúsági", "Szépirodalom"],
       "ar": 2490,
-      "elkeszult": true
-    },
-    {
+  "elkeszult": true
+},
+{
       "cim": "Egri csillagok",
       "szerzok": ["Gárdonyi Géza"],
       "kiado": {
@@ -90,8 +89,8 @@
       "kategoriak": ["Történelmi", "Kaland"],
       "ar": 4590,
       "elkeszult": true
-    },
-    {
+},
+{
       "cim": "A varázshegy",
       "szerzok": ["Thomas Mann"],
       "kiado": {
@@ -103,8 +102,8 @@
       "kategoriak": ["Szépirodalom", "Filozófiai"],
       "ar": 5990,
       "elkeszult": true
-    },
-    {
+},
+{
       "cim": "A per",
       "szerzok": ["Franz Kafka"],
       "kiado": {
@@ -116,19 +115,20 @@
       "kategoriak": ["Szépirodalom", "Dráma"],
       "ar": 3990,
       "elkeszult": true
+},
+  {
+    "cim": "Pál utcai fiúk",
+    "szerzok": [ "Molnár Ferenc" ],
+    "kiado": {
+      "nev": "Móra",
+      "kiadas_ev": 1907,
+      "orszag": "Magyarország"
     },
-    {
-      "cim": "Pál utcai fiúk",
-      "szerzok": ["Molnár Ferenc"],
-      "kiado": {
-        "nev": "Móra",
-        "kiadas_ev": 1907,
-        "orszag": "Magyarország"
-      },
-      "oldalszam": 302,
-      "kategoriak": ["Ifjúsági", "Klasszikus"],
-      "ar": 3490,
-      "elkeszult": true
-    }
-  ]
-}
+    "oldalszam": 302,
+    "kategoriak": [ "Ifjúsági", "Klasszikus" ],
+    "ar": 3490,
+    "elkeszult": true
+
+  }
+
+]

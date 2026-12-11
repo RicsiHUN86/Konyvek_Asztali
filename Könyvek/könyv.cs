@@ -1,4 +1,6 @@
-﻿namespace Könyvek
+﻿using System.Collections.Generic;
+
+namespace Könyvek
 {
     public class Kiado
     {
@@ -22,14 +24,14 @@
     public class Konyv
     {
         public string cim { get; set; }
-        public string szerzok { get; set; }
+        public List<string> szerzok { get; set; }
         public Kiado kiado { get; set; }
         public int oldalszam { get; set; }
-        public string kategoriak { get; set; }
+        public List<string> kategoriak { get; set; }
         public int ar { get; set; }
         public bool elkeszult { get; set; }
 
-        public Konyv(string cim, string szerzok, Kiado kiado, int oldalszam, string kategoriak, int ar, bool elkeszult)
+        public Konyv(string cim, List<string> szerzok, Kiado kiado, int oldalszam, List<string> kategoriak, int ar, bool elkeszult)
         {
             this.cim = cim;
             this.szerzok = szerzok;
