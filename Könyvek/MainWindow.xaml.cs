@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -31,5 +32,23 @@ namespace Könyvek
             konyvek = JsonSerializer.Deserialize<List<Konyv>>(konyvekstring);
             dataGrid.ItemsSource = konyvek;
         }
+        private void Hozzáadás_Click(object sender, RoutedEventArgs e)
+        {
+            Konyv uj = new Konyv(cimTextBox.Text, szerzokTextBox.Text.Split(", ").ToList(),
+                new Kiado(kiadoTextBox.Text, int.Parse(evTextBox.Text), orszagTextBox.Text),
+                int.Parse(oldalszamTextBox.Text), kategoriakTextBox.Text.Split(", ").ToList(),
+                int.Parse(arTextBox.Text), elkeszultCheckBox.IsChecked == true);
+            konyvek.Add(uj);
+            dataGrid.Items.Refresh();
+
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fajlba = JsonSerializer.Serialize(konyvek, options);
+            File.WriteAllText("konyvek.json", fajlba);
+        }
     }
 }
+              

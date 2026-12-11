@@ -5,12 +5,32 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Könyvek"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="500" Width="900">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="dataGrid" AutoGenerateColumns="True" Grid.Column="1"/>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="True" IsReadOnly="True"/>
+        <StackPanel Grid.Column="0">
+            <Label Content="Cím:"/>
+            <TextBox x:Name="cimTextBox" Margin="3"/>
+            <Label Content="Szerzők:"/>
+            <TextBox x:Name="szerzokTextBox" Margin="3"/>
+            <Label Content="Kiadó neve:"/>
+            <TextBox x:Name="kiadoTextBox" Margin="3"/>
+            <Label Content="Kiadás éve:"/>
+            <TextBox x:Name="evTextBox" Text="2000" Margin="3"/>
+            <Label Content="Ország:"/>
+            <TextBox x:Name="orszagTextBox" Margin="3"/>
+            <Label Content="Oldalszám:"/>
+            <TextBox x:Name="oldalszamTextBox" Text="100" Margin="3"/>
+            <Label Content="Kategóriák:"/>
+            <TextBox x:Name="kategoriakTextBox" Margin="3"/>
+            <Label Content="Ár:"/>
+            <TextBox x:Name="arTextBox" Text="1000" Margin="3"/>
+            <CheckBox x:Name="elkeszultCheckBox" Content="Elkészült" Margin="3"/>
+            <Button Content="Hozzáadás" Margin="3" Click="Hozzáadás_Click"/>
+        </StackPanel>
     </Grid>
 </Window>
