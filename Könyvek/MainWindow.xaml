@@ -11,7 +11,17 @@
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="True" IsReadOnly="True"/>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Cím" Binding="{Binding cim}" Width="120"/>
+                <DataGridTextColumn Header="Szerzők" Binding="{Binding Szerzokmutatas}" Width="150"/>
+                <DataGridTextColumn Header="Kiadó" Binding="{Binding Kiadomutatas}" Width="150"/>
+                <DataGridTextColumn Header="Oldalszám" Binding="{Binding oldalszam}" Width="80"/>
+                <DataGridTextColumn Header="Kategóriák" Binding="{Binding Kategoriakmutatas}" Width="150"/>
+                <DataGridTextColumn Header="Ár" Binding="{Binding ar}" Width="80"/>
+                <DataGridCheckBoxColumn Header="Elkészült" Binding="{Binding elkeszult}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
         <StackPanel Grid.Column="0">
             <Label Content="Cím:"/>
             <TextBox x:Name="cimTextBox" Margin="3"/>

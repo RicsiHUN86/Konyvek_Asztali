@@ -32,6 +32,16 @@ namespace Könyvek
         public int ar { get; set; }
         public bool elkeszult { get; set; }
 
+        
+        [JsonIgnore]
+        public string Szerzokmutatas => string.Join(",", szerzok);
+
+        [JsonIgnore]
+        public string Kategoriakmutatas => string.Join(",", kategoriak);
+        
+        [JsonIgnore]
+        public string? Kiadomutatas => kiado?.ToString();
+
         public Konyv(string cim, List<string> szerzok, Kiado kiado, int oldalszam, List<string> kategoriak, int ar, bool elkeszult)
         {
             this.cim = cim;
