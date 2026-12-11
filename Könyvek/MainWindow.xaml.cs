@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using System.IO;
+using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -16,9 +18,18 @@ namespace Könyvek
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<Konyv> konyvek = new List<Konyv>();
         public MainWindow()
         {
             InitializeComponent();
+            Load();
+        }
+
+        private void Load()
+        {
+            var konyvekstring = File.ReadAllText("konyvek.json");
+            konyvek = JsonSerializer.Deserialize<List<Konyv>>(konyvekstring);
+            dataGrid.ItemsSource = konyvek;
         }
     }
 }
