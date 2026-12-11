@@ -59,6 +59,36 @@ namespace Könyvek
                 kiiras();
             }
         }
+        private void Kivalasztas(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Konyv d)
+            {
+                cimTextBox.Text = d.cim;
+                szerzokTextBox.Text = string.Join(", ", d.szerzok);
+                kiadoTextBox.Text = d.kiado.nev;
+                evTextBox.Text = "" + d.kiado.kiadas_ev;
+                orszagTextBox.Text = d.kiado.orszag;
+                oldalszamTextBox.Text = "" + d.oldalszam;
+                kategoriakTextBox.Text = string.Join(", ", d.kategoriak);
+                arTextBox.Text = "" + d.ar;
+                elkeszultCheckBox.IsChecked = d.elkeszult;
+            }
+        }
+
+        private void Módosítás_Click(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Konyv k)
+            {
+                k.cim = cimTextBox.Text;
+                k.szerzok = szerzokTextBox.Text.Split(", ").ToList();
+                k.kiado = new Kiado(kiadoTextBox.Text, int.Parse(evTextBox.Text), orszagTextBox.Text);
+                k.oldalszam = int.Parse(oldalszamTextBox.Text);
+                k.kategoriak = kategoriakTextBox.Text.Split(", ").ToList();
+                k.ar = int.Parse(arTextBox.Text);
+                k.elkeszult = elkeszultCheckBox.IsChecked == true;
+                kiiras();
+            }
+        }
     }
 }
               

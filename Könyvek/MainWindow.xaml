@@ -11,7 +11,7 @@
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="False" IsReadOnly="True">
+        <DataGrid x:Name="dataGrid" SelectionChanged="Kivalasztas" Grid.Column="1" AutoGenerateColumns="False" IsReadOnly="True">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Cím" Binding="{Binding cim}" Width="120"/>
                 <DataGridTextColumn Header="Szerzők" Binding="{Binding Szerzokmutatas}" Width="150"/>
@@ -42,6 +42,7 @@
             <CheckBox x:Name="elkeszultCheckBox" Content="Elkészült" Margin="3"/>
             <Button Content="Hozzáadás" Margin="3" Click="Hozzáadás_Click"/>
             <Button Content="Törlés" Margin="3" Click="Törlés_Click"/>
+            <Button Content="Módosítás" Margin="3" Click="Módosítás_Click"/>
         </StackPanel>
     </Grid>
 </Window>
